@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>Управление финансами без иллюзий · Дина Гылыкова</title>
+  <style>
+    :root { font: 16px/1.55 system-ui, sans-serif; background: #f7f2e8; color: #25271e; --paper: #fffcf5; --line: #d9cebb; --muted: #625a4b; --green: #234236; --gold: #e6cc93; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main, .wrap { width: min(calc(100% - 2rem), 68rem); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); padding-block: .8rem; }
+    header .wrap { display: flex; gap: .8rem 1.5rem; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+    .person { font-weight: 750; }
+    .notice, .muted, small { color: var(--muted); }
+    .notice { margin: 0; font-size: .9rem; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.06; text-wrap: balance; }
+    h1 { margin: .55rem 0 1.1rem; font-size: clamp(2.35rem, 6.6vw, 5.4rem); letter-spacing: -.045em; }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.85rem); margin: 0 0 .75rem; letter-spacing: -.03em; }
+    h3 { margin: 0 0 .45rem; font-size: 1.1rem; line-height: 1.3; }
+    p { margin: .5rem 0; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: clamp(1rem, 4vw, 3.2rem); padding-block: clamp(1.6rem, 3.7vw, 3.25rem) clamp(1.35rem, 3vw, 2.5rem); }
+    .hero .intro { max-width: 52ch; font-size: clamp(1.025rem, 2vw, 1.2rem); margin-bottom: 1.1rem; }
+    .hero .experience { margin: .55rem 0 0; color: var(--muted); font-size: .93rem; }
+    .hero .cta { text-align: center; padding-inline: 1rem; }
+    .hero .benefits { margin: 0; padding: .55rem 1rem .55rem 2rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--paper); }
+    .hero .benefits li { padding: .48rem 0; }
+    .hero .benefits li + li { border-top: 1px solid var(--line); }
+    .hero .benefits li::marker { color: var(--green); }
+    @media (max-width: 48rem) { .hero { grid-template-columns: 1fr; align-items: start; } }
+    @media (max-width: 34rem) { .hero .cta { width: 100%; } }
+    section.panel { margin-bottom: 1rem; border: 1px solid var(--line); border-radius: 1.15rem; background: var(--paper); padding: clamp(1rem, 3.8vw, 2.2rem); }
+    .problems, .services { display: grid; gap: .75rem; margin-block: 1rem; }
+    .problems { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .option { border: 1px solid var(--line); border-radius: .7rem; padding: 1rem; overflow-wrap: anywhere; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; margin-top: 1.2rem; }
+    .result { border-radius: .8rem; padding: 1.2rem; background: var(--green); color: #f6f4e9; }
+    .result dt { color: #d6e0d6; }
+    .result dd { font: 500 clamp(1.5rem, 4vw, 2.6rem)/1.1 Georgia, serif; color: var(--gold); margin: .25rem 0 .85rem; overflow-wrap: anywhere; }
+    .result dd:last-child { margin-bottom: 0; }
+    .result dl { margin: 0; }
+    .fields { display: grid; gap: .75rem; }
+    .field { display: grid; gap: .25rem; }
+    input { width: 100%; min-width: 0; accent-color: var(--green); font: inherit; }
+    input[type="text"] { padding: .55rem .7rem; border: 1px solid var(--line); border-radius: .5rem; background: #f5efe3; color: #25271e; }
+    input[type="range"] { margin: .15rem 0 0; }
+    fieldset { padding: .7rem .85rem; margin: 0; border: 1px solid var(--line); border-radius: .65rem; min-width: 0; }
+    legend { padding-inline: .3rem; font-weight: 700; }
+    fieldset label { display: flex; align-items: baseline; gap: .55rem; margin: .25rem 0; }
+    fieldset input { width: auto; }
+    .pending { border-left: .22rem solid var(--green); padding-left: .85rem; margin-top: 1rem; }
+    .overview { display: grid; grid-template-columns: 1fr 1.7fr; gap: .6rem 1.25rem; margin: 1rem 0 0; }
+    .overview dt { font-weight: 700; }
+    .overview dd { margin: 0; }
+    .final { margin-bottom: 3rem !important; }
+    .actions { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1rem; }
+    button.secondary { background: transparent; color: var(--green); }
+    @media (max-width: 44rem) { .grid, .problems { grid-template-columns: 1fr; } }
+    @media (max-width: 34rem) { .services, .overview { grid-template-columns: 1fr; } .overview dd { margin: -.35rem 0 .2rem; } .actions button { width: 100%; } }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid #805b2b; outline-offset: 3px; }
+    .problem-option { display: block; position: relative; cursor: pointer; min-height: 8rem; }
+    .problem-option:has(input:checked), .service:has(button[aria-pressed="true"]) { outline: 2px solid var(--green); outline-offset: -2px; background: #e9efe8; }
+    .problem-option:has(input:focus-visible) { outline: 3px solid #805b2b; outline-offset: 2px; }
+    .problem-option strong { display: block; padding-right: 1.3rem; }
+    .problem-option span { display: block; }
+    .choice-mark { position: absolute; top: .85rem; right: .9rem; color: var(--green); font-size: 1.1rem; }
+    .problem-option:not(:has(input:checked)) .choice-mark { visibility: hidden; }
+    .next-step ul, #readiness-list { margin: .45rem 0; padding-left: 1.25rem; }
+    .field { min-width: 0; }
+    .field label { display: block; font-weight: 650; }
+    .field input[aria-invalid="true"] { border-color: #a13322; }
+    .field-error { color: #9e2d1c; }
+    .field-error:empty, .input-status:empty { display: none; }
+    .input-status { color: var(--muted); font-size: .92rem; margin: .25rem 0 0; }
+    .readiness-fields { display: grid; gap: .7rem; margin-top: 1rem; }
+    .readiness-fields label { align-items: flex-start; min-height: 34px; cursor: pointer; }
+    .readiness-fields input, .fields fieldset input { flex: none; margin-top: .35rem; }
+    .service { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; }
+    .service button { margin-top: auto; }
+    .service button[aria-pressed="true"] { background: var(--green); color: #fff; }
+    a.cta { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }
+    button, a.cta { min-height: 44px; border: 1px solid var(--green); border-radius: .55rem; padding: .56rem .9rem; color: #fff; background: var(--green); font: inherit; font-weight: 700; cursor: pointer; }
+    a.cta.secondary { background: transparent; color: var(--green); }
+    .fine-print { font-size: .9rem; }
+    @media (max-width: 34rem) { .actions a { width: 100%; } }
+
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <div class="person">Дина Гылыкова · внешний финансовый директор</div>
+    
+  </div></header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <p class="muted">Финансовое управление для собственников бизнеса</p>
+        <h1>Управление финансами без иллюзий</h1>
+        <p class="intro">Разберитесь, что мешает бизнесу зарабатывать, оцените ситуацию на своих цифрах и подберите подходящий формат финансовой поддержки.</p>
+        <a class="cta" id="hero-cta" href="#problem">Подобрать решение для бизнеса</a>
+        <p class="experience">Более 20 лет опыта в финансах и управлении бизнес-процессами.</p>
+      </div>
+      <ul class="benefits">
+        <li>Определите главную финансовую проблему бизнеса.</li>
+        <li>Оцените, сколько средств связано в оборотном капитале.</li>
+        <li>Подберите необходимые услуги финансового директора.</li>
+      </ul>
+    </div>
+
+    <section class="panel" id="problem" aria-labelledby="problem-title">
+      <h2 id="problem-title">Что сегодня мешает вашему бизнесу зарабатывать больше?</h2>
+      <div class="problems" role="group" aria-labelledby="problem-title">
+        <label class="option problem-option">
+          <input class="sr-only" type="radio" name="problem" value="cash" aria-labelledby="problem-cash-name" aria-describedby="problem-cash-detail">
+          <span class="choice-mark" aria-hidden="true">✓</span><strong id="problem-cash-name">Кассовые разрывы</strong>
+          <span id="problem-cash-detail" class="muted">На счетах не хватает средств к датам обязательных выплат.</span>
+        </label>
+        <label class="option problem-option">
+          <input class="sr-only" type="radio" name="problem" value="profit" aria-labelledby="problem-profit-name" aria-describedby="problem-profit-detail">
+          <span class="choice-mark" aria-hidden="true">✓</span><strong id="problem-profit-name">Низкая рентабельность</strong>
+          <span id="problem-profit-detail" class="muted">Выручка растёт, а чистая прибыль стоит на месте или снижается.</span>
+        </label>
+        <label class="option problem-option">
+          <input class="sr-only" type="radio" name="problem" value="accounting" aria-labelledby="problem-accounting-name" aria-describedby="problem-accounting-detail">
+          <span class="choice-mark" aria-hidden="true">✓</span><strong id="problem-accounting-name">Хаос в учёте</strong>
+          <span id="problem-accounting-detail" class="muted">Цифры собраны в разных местах, и получить целостную картину сложно.</span>
+        </label>
+      </div>
+      <div class="pending next-step" id="problem-result" aria-live="polite">
+        <p id="problem-message">Выберите задачу, чтобы увидеть рекомендованные направления работы.</p>
+        <ul id="problem-recommendations" hidden></ul>
+      </div>
+    </section>
+
+    <section class="panel" id="calculator" aria-labelledby="calculator-title">
+      <h2 id="calculator-title">Сколько денег связано в оборотном капитале бизнеса?</h2>
+      <p class="muted">Оцените, сколько средств связано в дебиторской задолженности и запасах и что это значит для финансирования. В полях для начала стоят учебные числа.</p>
+      <div class="grid">
+        <div class="fields">
+          <div class="field">
+            <label for="revenue">Среднемесячная выручка, ₽</label>
+            <input id="revenue" type="text" inputmode="numeric" value="10 000 000" aria-describedby="revenue-error">
+            <input id="revenue-slider" type="range" min="0" max="50000000" step="100000" value="10000000" aria-label="Среднемесячная выручка, ползунок">
+            
+            <small id="revenue-error" class="field-error"></small>
+          </div>
+          <div class="field">
+            <label for="receivables">Дебиторская задолженность, ₽</label>
+            <input id="receivables" type="text" inputmode="numeric" value="3 000 000" aria-describedby="receivables-error">
+            <input id="receivables-slider" type="range" min="0" max="50000000" step="100000" value="3000000" aria-label="Дебиторская задолженность, ползунок">
+            
+            <small id="receivables-error" class="field-error"></small>
+          </div>
+          <div class="field">
+            <label for="inventory">Запасы, ₽</label>
+            <input id="inventory" type="text" inputmode="numeric" value="2 000 000" aria-describedby="inventory-error">
+            <input id="inventory-slider" type="range" min="0" max="50000000" step="100000" value="2000000" aria-label="Запасы, ползунок">
+            
+            <small id="inventory-error" class="field-error"></small>
+          </div>
+          <div class="field">
+            <label for="payables">Учитываемая кредиторская задолженность, ₽</label>
+            <input id="payables" type="text" inputmode="numeric" value="1 000 000" aria-describedby="payables-error payables-hint">
+            <input id="payables-slider" type="range" min="0" max="50000000" step="100000" value="1000000" aria-label="Учитываемая кредиторская задолженность, ползунок">
+            <small id="payables-hint">Укажите обычное беспроцентное финансирование от поставщиков без просрочек, штрафов и потери скидок.</small>
+            <small id="payables-error" class="field-error"></small>
+          </div>
+          <fieldset><legend>Режим оценки</legend>
+            <label><input type="radio" name="estimate-mode" value="funding" checked> Стоимость привлечённого финансирования</label>
+            <label><input type="radio" name="estimate-mode" value="return"> Потенциальная доходность высвобожденных средств</label>
+          </fieldset>
+          <div class="field">
+            <label for="rate">Годовая ставка, %</label>
+            <input id="rate" type="text" inputmode="decimal" value="20" aria-describedby="rate-error">
+            <input id="rate-slider" type="range" min="0" max="100" step="0.1" value="20" aria-label="Годовая ставка, ползунок">
+            <small id="rate-error" class="field-error"></small>
+          </div>
+        </div>
+        <div>
+          <div class="result" aria-live="polite">
+            <dl>
+              <dt>Связанный капитал</dt><dd id="capital">—</dd>
+              <dt id="effect-label">Ориентировочная стоимость финансирования</dt><dd id="annual-effect">—</dd>
+              <dt>Доля от среднемесячной выручки</dt><dd id="revenue-share">—</dd>
+            </dl>
+            <p id="mode-note"></p>
+          </div>
+          <p id="capital-note" class="input-status"></p>
+          <p id="share-note" class="input-status"></p>
+          <p class="fine-print muted">Это предварительная упрощённая оценка. Для анализа оборачиваемости и ликвидности нужны дополнительные данные.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="readiness" aria-labelledby="readiness-title">
+      <h2 id="readiness-title">Готов ли ваш бизнес к системным финансовым изменениям?</h2>
+      <div class="readiness-fields">
+        <fieldset><legend>Готовы рассматривать изменения, если анализ покажет проблемы?</legend>
+          <label><input type="radio" name="change" value="yes"> Да, готов(а) рассматривать изменения.</label>
+          <label><input type="radio" name="change" value="discuss"> Готов(а) обсуждать, но решение зависит от ситуации.</label>
+          <label><input type="radio" name="change" value="no"> Пока не готов(а).</label>
+        </fieldset>
+        <fieldset><legend>Есть ли ответственный за своевременный сбор первичных данных?</legend>
+          <label><input type="radio" name="data" value="yes"> Да, ответственный есть.</label>
+          <label><input type="radio" name="data" value="no"> Нет, нужно организовать этот процесс.</label>
+        </fieldset>
+        <fieldset><legend>Понятно ли, что финансовый директор рекомендует, а решения принимает собственник или руководитель?</legend>
+          <label><input type="radio" name="owner" value="yes"> Да, понимаю.</label>
+          <label><input type="radio" name="owner" value="no"> Нужно обсудить, кто за что отвечает.</label>
+        </fieldset>
+      </div>
+      <div class="pending" aria-live="polite"><p id="readiness-text">Ответьте на три вопроса, чтобы увидеть рекомендации.</p><ul id="readiness-list" hidden></ul></div>
+    </section>
+
+    <section class="panel" id="services" tabindex="-1" aria-labelledby="services-title">
+      <h2 id="services-title">Подберите формат финансовой поддержки для своего бизнеса</h2>
+      <p class="muted">Можно выбрать несколько направлений. Выбор обновит итоговое предложение ниже.</p>
+      <div class="services">
+        <article class="option service"><h3 id="service-diagnosis">Финансовая диагностика</h3><p>Анализ финансового состояния, рисков и ближайших действий.</p><p><strong>От 30 000 ₽ разово</strong></p><small>Оплачивается отдельно, без обязательства заказывать сопровождение.</small><button class="secondary" type="button" data-service="diagnosis" aria-pressed="false" aria-describedby="service-diagnosis">Добавить в предложение</button></article>
+        <article class="option service"><h3 id="service-accounting">Постановка управленческого учёта</h3><p>ОДДС, ОПиУ, управленческий баланс и правила сбора данных.</p><p class="muted">Стоимость определяется индивидуально.</p><button class="secondary" type="button" data-service="accounting" aria-pressed="false" aria-describedby="service-accounting">Добавить в предложение</button></article>
+        <article class="option service"><h3 id="service-model">Финансовое моделирование и планирование</h3><p>Модели, бюджеты, сценарный анализ и оценка решений.</p><p class="muted">Стоимость определяется индивидуально.</p><button class="secondary" type="button" data-service="model" aria-pressed="false" aria-describedby="service-model">Добавить в предложение</button></article>
+        <article class="option service"><h3 id="service-director">Внешний финансовый директор</h3><p>Регулярный анализ показателей, планирование и рекомендации собственнику.</p><p class="muted">Стоимость определяется индивидуально.</p><button class="secondary" type="button" data-service="director" aria-pressed="false" aria-describedby="service-director">Добавить в предложение</button></article>
+      </div>
+      <p id="service-status" class="input-status" role="status"></p>
+    </section>
+
+    <section class="panel" id="summary" tabindex="-1" aria-labelledby="summary-title">
+      <h2 id="summary-title">Ваш следующий шаг к управляемым финансам</h2>
+      <dl class="overview">
+        <dt>Задача</dt><dd id="summary-problem">Пока не выбрана.</dd>
+        <dt>Предварительная оценка</dt><dd id="summary-estimate">—</dd>
+        <dt>Рекомендованные работы</dt><dd id="summary-recommendation">Появятся после выбора задачи.</dd>
+        <dt>Выбранные услуги</dt><dd id="summary-services">Пока не выбраны.</dd>
+        <dt>Стоимость</dt><dd id="summary-cost">Появится после выбора услуг.</dd>
+        <dt>Следующий шаг</dt><dd id="summary-next">Выберите задачу или обсудите диагностику.</dd>
+      </dl>
+    </section>
+
+    <section class="panel final" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Продолжить работу с предложением</h2>
+      <p class="muted">Посмотрите итог или вернитесь к списку, чтобы изменить состав услуг.</p>
+      <div class="actions">
+        <a class="cta" href="#summary">Посмотреть итоговое предложение</a>
+        <a class="cta secondary" href="#services">Изменить состав услуг</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const moneyLimit = 1_000_000_000;
+    const sliderBase = 50_000_000;
+    const sliderStep = 100_000;
+    const grouped = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+    const currency = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const percent = new Intl.NumberFormat('ru-RU', { style: 'percent', maximumFractionDigits: 1 });
+    const problemOptions = {
+      cash: { title: 'Кассовые разрывы', works: ['Отчёт о движении денежных средств (ОДДС)', 'Платёжный календарь', 'Планирование поступлений и выплат', 'Контроль дебиторской и кредиторской задолженности'] },
+      profit: { title: 'Низкая рентабельность', works: ['Управленческий отчёт о прибылях и убытках (ОПиУ)', 'Анализ маржинальности', 'Анализ прибыли по продуктам и направлениям', 'Поиск убыточных операций и необоснованных расходов'] },
+      accounting: { title: 'Хаос в учёте', works: ['Постановка управленческого учёта', 'ОДДС, ОПиУ и управленческий баланс', 'Единые правила сбора данных', 'Регулярная управленческая отчётность'] }
+    };
+    const modes = {
+      funding: { label: 'Ориентировочная стоимость финансирования', note: 'Годовая ставка применяется ко всей сумме связанного капитала. Фактическая стоимость зависит от условий привлечения средств.' },
+      return: { label: 'Потенциальный доход при высвобождении средств', note: 'Допущение: вся показанная сумма высвобождена и используется в течение года по указанной ставке. Это иллюстрация, а не прогноз поступлений.' }
+    };
+    const readinessQuestions = ['change', 'data', 'owner'];
+    const moneyFields = ['revenue', 'receivables', 'inventory', 'payables'];
+    const byId = (id) => document.getElementById(id);
+    const serviceButtons = [...document.querySelectorAll('[data-service]')];
+
+    function parseMoney(value) {
+      const compact = value.replace(/[ \u00a0\u202f]/g, '');
+      if (compact === '') return { value: null, invalid: false };
+      const amount = /^\d+$/.test(compact) ? Number(compact) : NaN;
+      return amount <= moneyLimit ? { value: amount, invalid: false }
+        : { value: null, invalid: true };
+    }
+
+    function parseRate(value) {
+      const text = value.trim();
+      if (text === '') return { value: null, invalid: false };
+      const amount = /^\d+(?:[.,]\d)?$/.test(text) ? Number(text.replace(',', '.')) : NaN;
+      return amount <= 100 ? { value: Math.round(amount * 10), invalid: false }
+        : { value: null, invalid: true };
+    }
+
+    function workingEstimate({ revenue, receivables, inventory, payables, rate }) {
+      const complete = [receivables, inventory, payables].every((value) => value !== null);
+      if (!complete) return { capital: null, annual: null, share: null, floorApplied: false };
+      const balance = receivables + inventory - payables;
+      const capital = Math.max(0, balance);
+      return {
+        capital,
+        annual: rate === null ? null : capital * rate / 1000,
+        share: revenue > 0 ? capital / revenue : null,
+        floorApplied: balance < 0
+      };
+    }
+
+    function recommendReadiness([change, data, owner]) {
+      if (!change || !data || !owner) {
+        return { status: 'pending', text: 'Ответьте на три вопроса, чтобы увидеть рекомендации.', items: [] };
+      }
+      const items = [];
+      if (change === 'discuss') items.push('На первой встрече определите, какие изменения готовы обсуждать и по каким критериям примете решение.');
+      if (change === 'no') items.push('Начните с диагностики, чтобы увидеть причины проблем и выбрать первый посильный шаг.');
+      if (data !== 'yes') items.push('Назначьте ответственного за первичные данные или обсудите, как организовать сбор.');
+      if (owner !== 'yes') items.push('На первой встрече согласуйте, какие решения принимает собственник, а какие задачи ведёт финансовый директор.');
+      return items.length
+        ? { status: 'prepare', text: 'Перед стартом стоит подготовить несколько вещей. Выбор услуг доступен.', items }
+        : { status: 'ready', text: 'Можно перейти к обсуждению состава работ и согласовать формат сотрудничества.', items };
+    }
+
+    function selectedValue(name) {
+      return document.querySelector('input[name="' + name + '"]:checked')?.value ?? '';
+    }
+
+    function renderList(target, lines) {
+      target.replaceChildren(...lines.map((line) => {
+        const item = document.createElement('li');
+        item.textContent = line;
+        return item;
+      }));
+      target.hidden = lines.length === 0;
+    }
+
+    function updateFieldError(id, parsed, message) {
+      const input = byId(id);
+      if (parsed.invalid) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      byId(id + '-error').textContent = parsed.invalid ? message : '';
+    }
+
+    function syncMoneySlider(id, value) {
+      const slider = byId(id + '-slider');
+      slider.max = String(Math.max(sliderBase, Math.ceil(value / sliderStep) * sliderStep));
+      // Ползунок отображает ближайшее деление. Расчёт берёт точное значение из поля.
+      slider.value = String(Math.round(value / sliderStep) * sliderStep);
+    }
+
+    function formatMoneyField(input) {
+      const raw = input.value.replace(/[ \u00a0\u202f]/g, '');
+      if (!/^\d+$/.test(raw) || raw.length > 10) return;
+      const digitsBeforeCaret = input.value.slice(0, input.selectionStart).replace(/[ \u00a0\u202f]/g, '').length;
+      const formatted = raw.replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+      if (input.value === formatted) return;
+      input.value = formatted;
+      let position = 0;
+      let seen = 0;
+      while (seen < digitsBeforeCaret && position < formatted.length) {
+        if (formatted[position] !== '\u202f') seen += 1;
+        position += 1;
+      }
+      input.setSelectionRange(position, position);
+    }
+
+    function updateProposal() {
+      const values = {};
+      for (const id of moneyFields) {
+        const parsed = parseMoney(byId(id).value);
+        values[id] = parsed.value;
+        updateFieldError(id, parsed, 'Введите сумму от 0 до 1 000 000 000 ₽ целым числом.');
+        if (parsed.value !== null) syncMoneySlider(id, parsed.value);
+      }
+      const rate = parseRate(byId('rate').value);
+      values.rate = rate.value;
+      updateFieldError('rate', rate, 'Введите ставку от 0 до 100% с точностью до одного знака.');
+      if (rate.value !== null) byId('rate-slider').value = String(rate.value / 10);
+
+      const estimate = workingEstimate(values);
+      const mode = modes[selectedValue('estimate-mode')];
+      byId('capital').textContent = estimate.capital === null ? '—' : currency.format(estimate.capital);
+      byId('effect-label').textContent = mode.label;
+      byId('annual-effect').textContent = estimate.annual === null ? '—' : currency.format(estimate.annual) + ' в год';
+      byId('revenue-share').textContent = estimate.share === null ? '—' : percent.format(estimate.share);
+      byId('mode-note').textContent = mode.note;
+      byId('capital-note').textContent = estimate.capital === null
+        ? 'Для расчёта капитала заполните дебиторскую задолженность, запасы и учитываемую кредиторскую задолженность. Если показателя нет, укажите 0.'
+        : estimate.floorApplied
+          ? 'Учтённая кредиторская задолженность выше суммы дебиторки и запасов. В этой модели связанный капитал принимаем равным нулю.'
+          : rate.value === null ? 'Введите ставку, чтобы получить годовую оценку.' : '';
+      byId('share-note').textContent = estimate.capital !== null && estimate.share === null
+        ? 'Доля не рассчитывается без положительной среднемесячной выручки.'
+        : '';
+
+      const problem = problemOptions[selectedValue('problem')];
+      byId('problem-message').textContent = problem
+        ? 'Рекомендованные направления работы'
+        : 'Выберите задачу, чтобы увидеть рекомендованные направления работы.';
+      renderList(byId('problem-recommendations'), problem?.works ?? []);
+      const readiness = recommendReadiness(readinessQuestions.map(selectedValue));
+      byId('readiness-text').textContent = readiness.text;
+      renderList(byId('readiness-list'), readiness.items);
+
+      const selected = serviceButtons.filter((button) => button.getAttribute('aria-pressed') === 'true');
+      const chosen = selected.map((button) => byId(button.getAttribute('aria-describedby')).textContent);
+      const includesDiagnostic = selected.some((button) => button.dataset.service === 'diagnosis');
+      const includesIndividual = selected.some((button) => button.dataset.service !== 'diagnosis');
+
+      byId('summary-problem').textContent = problem?.title ?? 'Пока не выбрана.';
+      const estimateParts = [];
+      if (estimate.capital !== null) estimateParts.push(currency.format(estimate.capital) + ' связано в обороте.');
+      if (estimate.annual !== null) estimateParts.push(mode.label + ' — ' + currency.format(estimate.annual) + ' в год.');
+      if (estimate.share !== null) estimateParts.push(percent.format(estimate.share) + ' среднемесячной выручки.');
+      byId('summary-estimate').textContent = estimateParts.join(' ') || 'Появится после заполнения калькулятора.';
+      byId('summary-recommendation').textContent = problem ? problem.works.join('; ') + '.' : 'Появятся после выбора задачи.';
+      byId('summary-services').textContent = chosen.length ? chosen.join('; ') + '.' : 'Пока не выбраны.';
+      const priceParts = [];
+      if (includesDiagnostic) priceParts.push('Диагностика — от 30 000 ₽ разово, оплачивается отдельно.');
+      if (includesIndividual) priceParts.push('Стоимость определяется после диагностики и согласования объёма работ.');
+      byId('summary-cost').textContent = priceParts.join(' ') || 'Появится после выбора услуг.';
+      byId('summary-next').textContent = readiness.status === 'prepare'
+        ? 'Обсудите диагностику и ориентиры из блока готовности.'
+        : chosen.length ? 'Обсудите выбранные направления и согласуйте объём работ.'
+        : readiness.status === 'ready' ? 'Выберите направления, которые хотите обсудить.'
+        : 'Выберите задачу или обсудите диагностику.';
+    }
+
+    for (const id of moneyFields) {
+      const input = byId(id);
+      input.addEventListener('beforeinput', (event) => {
+        const position = input.selectionStart;
+        if (position !== input.selectionEnd) return;
+        if (event.inputType === 'deleteContentBackward' && input.value[position - 1] === '\u202f') input.setSelectionRange(position - 2, position);
+        if (event.inputType === 'deleteContentForward' && input.value[position] === '\u202f') input.setSelectionRange(position, position + 2);
+      });
+      input.addEventListener('input', (event) => {
+        if (event.isComposing) return;
+        formatMoneyField(input);
+        updateProposal();
+      });
+      input.addEventListener('compositionend', () => {
+        formatMoneyField(input);
+        updateProposal();
+      });
+      byId(id + '-slider').addEventListener('input', (event) => {
+        input.value = grouped.format(Number(event.target.value));
+        updateProposal();
+      });
+    }
+
+    byId('rate').addEventListener('input', updateProposal);
+    byId('rate-slider').addEventListener('input', (event) => {
+      byId('rate').value = event.target.value.replace('.', ',');
+      updateProposal();
+    });
+    document.querySelectorAll('input[type="radio"]').forEach((input) => input.addEventListener('change', updateProposal));
+    serviceButtons.forEach((button) => button.addEventListener('click', () => {
+      const selected = button.getAttribute('aria-pressed') === 'true';
+      button.setAttribute('aria-pressed', String(!selected));
+      button.textContent = selected ? 'Добавить в предложение' : 'Убрать из предложения';
+      const title = byId(button.getAttribute('aria-describedby')).textContent;
+      byId('service-status').textContent = (selected ? 'Убрано — ' : 'Добавлено — ') + title + '.';
+      updateProposal();
+    }));
+    updateProposal();
+  </script>
+  <script>
+    document.getElementById('hero-cta').addEventListener('click', (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const problem = document.getElementById('problem');
+      try {
+        if (location.hash !== '#problem') history.pushState(null, '', '#problem');
+      } catch {
+        return;
+      }
+      event.preventDefault();
+      const choice = problem.querySelector('input:checked') || problem.querySelector('input');
+      choice.focus({ preventScroll: true });
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      problem.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth' });
+    });
+  </script>
+</body>
+</html>
