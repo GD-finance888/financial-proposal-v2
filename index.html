@@ -3,8 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
   <title>Управление финансами без иллюзий · Дина Гылыкова</title>
+  <meta name="description" content="Оцените связанный капитал и подберите формат финансовой поддержки бизнеса с Диной Гылыковой.">
+  <meta property="og:title" content="Управление финансами без иллюзий · Дина Гылыкова">
+  <meta property="og:description" content="Оцените связанный капитал и подберите формат финансовой поддержки бизнеса с Диной Гылыковой.">
+  <meta property="og:image" content="https://gd-finance888.github.io/financial-proposal-v2/og-image.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23234236'/%3E%3Cpath d='M7 23V15h4v8zm7 0V10h4v13zm7 0V6h4v17z' fill='%23e6cc93'/%3E%3C/svg%3E">
   <style>
     :root { font: 16px/1.55 system-ui, sans-serif; background: #f7f2e8; color: #25271e; --paper: #fffcf5; --line: #d9cebb; --muted: #625a4b; --green: #234236; --gold: #e6cc93; }
     * { box-sizing: border-box; }
@@ -22,7 +27,6 @@
     p { margin: .5rem 0; }
     .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: clamp(1rem, 4vw, 3.2rem); padding-block: clamp(1.6rem, 3.7vw, 3.25rem) clamp(1.35rem, 3vw, 2.5rem); }
     .hero .intro { max-width: 52ch; font-size: clamp(1.025rem, 2vw, 1.2rem); margin-bottom: 1.1rem; }
-    .hero .experience { margin: .55rem 0 0; color: var(--muted); font-size: .93rem; }
     .hero .cta { text-align: center; padding-inline: 1rem; }
     .hero .benefits { margin: 0; padding: .55rem 1rem .55rem 2rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--paper); }
     .hero .benefits li { padding: .48rem 0; }
@@ -89,6 +93,33 @@
     .fine-print { font-size: .9rem; }
     @media (max-width: 34rem) { .actions a { width: 100%; } }
 
+    .badge { display:inline-block; font-weight:650; font-size:.9rem; color:var(--green); background:#e9efe8; border-radius:.45rem; padding:.25rem .65rem; margin-bottom:.55rem; }
+    .release { margin:.9rem 0; color:var(--green); }
+    #portion-label { white-space:nowrap; }
+    .release strong { margin-top:.45rem; }
+    .overview dd { white-space:pre-line; overflow-wrap:anywhere; }
+    .actions { align-items:center; }
+    .actions a:not(.cta) { color:var(--green); text-align:center; }
+    #manual { width:100%; font:inherit; }
+    .print-only, #strip { display:none; }
+    @media screen and (max-width:48rem) {
+      #strip { display:grid; place-items:center; position:fixed; bottom:0; left:0; right:0; z-index:2; height:52px; background:var(--green); color:var(--paper); text-align:center; padding:0 .4rem; font-size:clamp(.78rem,3.7vw,1rem); line-height:1.25; }
+      html { overflow:hidden; }
+      body { height:100dvh; overflow-y:auto; scroll-padding-bottom:60px; }
+      body:has(#strip:not([hidden])) { height:calc(100dvh - 52px); }
+      #calculator input { scroll-margin-bottom:60px; }
+    }
+    @page { size:A4; margin:16mm; }
+    @media print {
+      :root { background:white; font-size:11pt; line-height:1.35; }
+      header, main > :not(#summary) { display:none !important; }
+      main { width:100%; }
+      #summary { border:none; padding:0; background:white; }
+      .print-only { display:flex; justify-content:space-between; border-bottom:1pt solid var(--green); padding-bottom:8pt; margin-bottom:16pt; }
+      #summary-title { color:var(--green); font-size:24pt; }
+      .overview { display:grid; grid-template-columns:30% 1fr; gap:12pt; }
+      .overview dd { margin:0; }
+    }
   </style>
 </head>
 <body>
@@ -104,17 +135,17 @@
         <h1>Управление финансами без иллюзий</h1>
         <p class="intro">Разберитесь, что мешает бизнесу зарабатывать, оцените ситуацию на своих цифрах и подберите подходящий формат финансовой поддержки.</p>
         <a class="cta" id="hero-cta" href="#problem">Подобрать решение для бизнеса</a>
-        <p class="experience">Более 20 лет опыта в финансах и управлении бизнес-процессами.</p>
       </div>
       <ul class="benefits">
-        <li>Определите главную финансовую проблему бизнеса.</li>
-        <li>Оцените, сколько средств связано в оборотном капитале.</li>
-        <li>Подберите необходимые услуги финансового директора.</li>
+        <li>Более 25 лет в финансах</li>
+        <li>Диагностика от 40 000 ₽</li>
+        <li>Без обязательства заказывать сопровождение</li>
       </ul>
     </div>
 
     <section class="panel" id="problem" aria-labelledby="problem-title">
       <h2 id="problem-title">Что сегодня мешает вашему бизнесу зарабатывать больше?</h2>
+      <small id="privacy">Введённые данные сохраняются в этом браузере. Чтобы удалить их, нажмите «Начать заново» в конце страницы.</small>
       <div class="problems" role="group" aria-labelledby="problem-title">
         <label class="option problem-option">
           <input class="sr-only" type="radio" name="problem" value="cash" aria-labelledby="problem-cash-name" aria-describedby="problem-cash-detail">
@@ -140,7 +171,7 @@
 
     <section class="panel" id="calculator" aria-labelledby="calculator-title">
       <h2 id="calculator-title">Сколько денег связано в оборотном капитале бизнеса?</h2>
-      <p class="muted">Оцените, сколько средств связано в дебиторской задолженности и запасах и что это значит для финансирования. В полях для начала стоят учебные числа.</p>
+      <p class="muted">Оцените, сколько средств связано в дебиторской задолженности и запасах и что это значит для финансирования. Сейчас в полях стоит пример.</p>
       <div class="grid">
         <div class="fields">
           <div class="field">
@@ -183,6 +214,7 @@
           </div>
         </div>
         <div>
+          <div class="badge" id="example">Пример, введите свои цифры</div>
           <div class="result" aria-live="polite">
             <dl>
               <dt>Связанный капитал</dt><dd id="capital">—</dd>
@@ -191,6 +223,12 @@
             </dl>
             <p id="mode-note"></p>
           </div>
+          <div class="field release">
+            <label for="portion">Какую долю реально высвободить <output id="portion-label" for="portion">20%</output></label>
+            <input id="portion" type="range" min="0" max="100" value="20">
+            <strong id="released" aria-live="polite"></strong>
+            <small id="interpretation"></small>
+          </div>
           <p id="capital-note" class="input-status"></p>
           <p id="share-note" class="input-status"></p>
           <p class="fine-print muted">Это предварительная упрощённая оценка. Для анализа оборачиваемости и ликвидности нужны дополнительные данные.</p>
@@ -198,19 +236,20 @@
       </div>
     </section>
 
+    <div id="strip" hidden></div>
     <section class="panel" id="readiness" aria-labelledby="readiness-title">
       <h2 id="readiness-title">Готов ли ваш бизнес к системным финансовым изменениям?</h2>
       <div class="readiness-fields">
-        <fieldset><legend>Готовы рассматривать изменения, если анализ покажет проблемы?</legend>
+        <fieldset aria-labelledby="question0"><h3 id="question0">Готовы рассматривать изменения, если анализ покажет проблемы?</h3>
           <label><input type="radio" name="change" value="yes"> Да, готов(а) рассматривать изменения.</label>
           <label><input type="radio" name="change" value="discuss"> Готов(а) обсуждать, но решение зависит от ситуации.</label>
           <label><input type="radio" name="change" value="no"> Пока не готов(а).</label>
         </fieldset>
-        <fieldset><legend>Есть ли ответственный за своевременный сбор первичных данных?</legend>
+        <fieldset aria-labelledby="question1"><h3 id="question1">Есть ли ответственный за своевременный сбор первичных данных?</h3>
           <label><input type="radio" name="data" value="yes"> Да, ответственный есть.</label>
           <label><input type="radio" name="data" value="no"> Нет, нужно организовать этот процесс.</label>
         </fieldset>
-        <fieldset><legend>Понятно ли, что финансовый директор рекомендует, а решения принимает собственник или руководитель?</legend>
+        <fieldset aria-labelledby="question2"><h3 id="question2">Понятно ли, что финансовый директор рекомендует, а решения принимает собственник или руководитель?</h3>
           <label><input type="radio" name="owner" value="yes"> Да, понимаю.</label>
           <label><input type="radio" name="owner" value="no"> Нужно обсудить, кто за что отвечает.</label>
         </fieldset>
@@ -222,15 +261,16 @@
       <h2 id="services-title">Подберите формат финансовой поддержки для своего бизнеса</h2>
       <p class="muted">Можно выбрать несколько направлений. Выбор обновит итоговое предложение ниже.</p>
       <div class="services">
-        <article class="option service"><h3 id="service-diagnosis">Финансовая диагностика</h3><p>Анализ финансового состояния, рисков и ближайших действий.</p><p><strong>От 30 000 ₽ разово</strong></p><small>Оплачивается отдельно, без обязательства заказывать сопровождение.</small><button class="secondary" type="button" data-service="diagnosis" aria-pressed="false" aria-describedby="service-diagnosis">Добавить в предложение</button></article>
-        <article class="option service"><h3 id="service-accounting">Постановка управленческого учёта</h3><p>ОДДС, ОПиУ, управленческий баланс и правила сбора данных.</p><p class="muted">Стоимость определяется индивидуально.</p><button class="secondary" type="button" data-service="accounting" aria-pressed="false" aria-describedby="service-accounting">Добавить в предложение</button></article>
-        <article class="option service"><h3 id="service-model">Финансовое моделирование и планирование</h3><p>Модели, бюджеты, сценарный анализ и оценка решений.</p><p class="muted">Стоимость определяется индивидуально.</p><button class="secondary" type="button" data-service="model" aria-pressed="false" aria-describedby="service-model">Добавить в предложение</button></article>
-        <article class="option service"><h3 id="service-director">Внешний финансовый директор</h3><p>Регулярный анализ показателей, планирование и рекомендации собственнику.</p><p class="muted">Стоимость определяется индивидуально.</p><button class="secondary" type="button" data-service="director" aria-pressed="false" aria-describedby="service-director">Добавить в предложение</button></article>
+        <article class="option service"><span class="badge" hidden>Подходит под вашу задачу</span><h3 id="service-diagnosis">Финансовая диагностика</h3><p>Анализ финансового состояния, рисков и ближайших действий.</p><p class="price"><strong>От 40 000 ₽ разово</strong></p><small>Оплачивается отдельно, без обязательства заказывать сопровождение.</small><button class="secondary" type="button" data-service="diagnosis" aria-pressed="false" aria-describedby="service-diagnosis">Добавить в предложение</button></article>
+        <article class="option service"><span class="badge" hidden>Подходит под вашу задачу</span><h3 id="service-accounting">Постановка управленческого учёта</h3><p>ОДДС, ОПиУ, управленческий баланс и правила сбора данных.</p><p class="price"><strong>От 200 000 ₽, зависит от числа направлений и состояния учёта</strong></p><button class="secondary" type="button" data-service="accounting" aria-pressed="false" aria-describedby="service-accounting">Добавить в предложение</button></article>
+        <article class="option service"><span class="badge" hidden>Подходит под вашу задачу</span><h3 id="service-model">Финансовое моделирование и планирование</h3><p>Модели, бюджеты, сценарный анализ и оценка решений.</p><p class="price"><strong>От 60 000 ₽, зависит от сложности модели</strong></p><button class="secondary" type="button" data-service="model" aria-pressed="false" aria-describedby="service-model">Добавить в предложение</button></article>
+        <article class="option service"><span class="badge" hidden>Подходит под вашу задачу</span><h3 id="service-director">Внешний финансовый директор</h3><p>Регулярный анализ показателей, планирование и рекомендации собственнику.</p><p class="price"><strong>От 120 000 ₽ в месяц, зависит от объёма работ</strong></p><button class="secondary" type="button" data-service="director" aria-pressed="false" aria-describedby="service-director">Добавить в предложение</button></article>
       </div>
       <p id="service-status" class="input-status" role="status"></p>
     </section>
 
     <section class="panel" id="summary" tabindex="-1" aria-labelledby="summary-title">
+      <div class="print-only">Дина Гылыкова <time id="date"></time></div>
       <h2 id="summary-title">Ваш следующий шаг к управляемым финансам</h2>
       <dl class="overview">
         <dt>Задача</dt><dd id="summary-problem">Пока не выбрана.</dd>
@@ -246,8 +286,16 @@
       <h2 id="contact-title">Продолжить работу с предложением</h2>
       <p class="muted">Посмотрите итог или вернитесь к списку, чтобы изменить состав услуг.</p>
       <div class="actions">
-        <a class="cta" href="#summary">Посмотреть итоговое предложение</a>
+        <button id="copy">Скопировать предложение</button>
+        <button class="secondary" id="print">Сохранить в PDF</button>
         <a class="cta secondary" href="#services">Изменить состав услуг</a>
+        <a href="https://t.me/findir_dina" target="_blank" rel="noopener noreferrer">Написать мне в Telegram</a>
+      </div>
+      <small role="status" id="copy-status"></small>
+      <textarea id="manual" aria-label="Текст предложения" readonly hidden rows="8"></textarea>
+      <div class="actions">
+        <button class="secondary" id="reset">Начать заново</button>
+        <small id="memory"></small>
       </div>
     </section>
   </main>
@@ -273,28 +321,31 @@
     const serviceButtons = [...document.querySelectorAll('[data-service]')];
 
     function parseMoney(value) {
-      const compact = value.replace(/[ \u00a0\u202f]/g, '');
-      if (compact === '') return { value: null, invalid: false };
+      const compact = value.trim().replace(/₽$/, '').replace(/[ \u00a0\u202f]/g, '');
+      if (value.trim() === '') return { value: null, invalid: false };
       const amount = /^\d+$/.test(compact) ? Number(compact) : NaN;
       return amount <= moneyLimit ? { value: amount, invalid: false }
         : { value: null, invalid: true };
     }
 
     function parseRate(value) {
-      const text = value.trim();
-      if (text === '') return { value: null, invalid: false };
+      const text = value.trim().replace(/%$/, '').trim();
+      if (value.trim() === '') return { value: null, invalid: false };
       const amount = /^\d+(?:[.,]\d)?$/.test(text) ? Number(text.replace(',', '.')) : NaN;
       return amount <= 100 ? { value: Math.round(amount * 10), invalid: false }
         : { value: null, invalid: true };
     }
 
-    function workingEstimate({ revenue, receivables, inventory, payables, rate }) {
+    function workingEstimate({ revenue, receivables, inventory, payables, rate }, portion = 20) {
       const complete = [receivables, inventory, payables].every((value) => value !== null);
-      if (!complete) return { capital: null, annual: null, share: null, floorApplied: false };
+      if (!complete) return { capital: null, annual: null, share: null, released: null, effect: null, floorApplied: false };
       const balance = receivables + inventory - payables;
       const capital = Math.max(0, balance);
       return {
         capital,
+        // Ставка в десятых долях процента. Деление только после всех умножений.
+        released: capital * portion / 100,
+        effect: rate === null ? null : capital * portion * rate / 100000,
         annual: rate === null ? null : capital * rate / 1000,
         share: revenue > 0 ? capital / revenue : null,
         floorApplied: balance < 0
@@ -358,7 +409,61 @@
       input.setSelectionRange(position, position);
     }
 
-    function updateProposal() {
+    const recommendations = {cash:['accounting','model'], profit:['diagnosis','accounting'], accounting:['accounting']};
+    const key = 'financial-proposal-v2:state:v1';
+    const groups = ['problem','estimate-mode', ...readinessQuestions];
+    const inputs = [...document.querySelectorAll('input')];
+    let personal = false;
+    let revision = 0;
+
+    function setService(button, active) {
+      button.setAttribute('aria-pressed', String(active));
+      button.textContent = active ? 'Убрать из предложения' : 'Добавить в предложение';
+    }
+
+    function storageWarning() {
+      byId('privacy').textContent = 'Хранилище браузера недоступно. Изменения могут не сохраниться.';
+      byId('memory').textContent = 'Проверьте настройки браузера для удаления сохранённых данных.';
+    }
+
+    function restore() {
+      let raw;
+      try { raw = localStorage.getItem(key); } catch { storageWarning(); return; }
+      if (!raw) return;
+      try {
+        const {values, choices, services, portion, edited} = JSON.parse(raw);
+        const valid = (n,max) => Number.isInteger(n) && n >= 0 && n <= max;
+        if (typeof edited !== 'boolean' || !valid(portion,100) ||
+            ![...moneyFields,'rate'].every(id => values[id] === null || valid(values[id],id === 'rate' ? 1000 : moneyLimit)) ||
+            !groups.every(name => (name !== 'estimate-mode' && choices[name] === '') ||
+              inputs.some(i => i.name === name && i.value === choices[name])) ||
+            !Array.isArray(services) || !services.every(id => serviceButtons.some(b => b.dataset.service === id))) return;
+        personal = edited;
+        for (const id of moneyFields) byId(id).value = values[id] === null ? '' : grouped.format(values[id]);
+        byId('rate').value = values.rate === null ? '' : String(values.rate/10).replace('.',',');
+        byId('portion').value = portion;
+        inputs.filter(i => i.type === 'radio').forEach(i => i.checked = choices[i.name] === i.value);
+        serviceButtons.forEach(b => setService(b,services.includes(b.dataset.service)));
+      } catch { /* Повреждённая запись не используется. */ }
+    }
+
+    const card = document.querySelector('.result');
+    function updateStrip() {
+      const rect = byId('calculator').getBoundingClientRect();
+      const result = card.getBoundingClientRect();
+      const h = window.innerHeight;
+      byId('strip').hidden = rect.top >= h || rect.bottom <= 0 || (result.top < h && result.bottom > 0);
+    }
+    window.addEventListener('scroll',updateStrip,{passive:true,capture:true});
+    window.addEventListener('resize',updateStrip);
+    new ResizeObserver(updateStrip).observe(byId('calculator'));
+
+    function updateProposal(save = true) {
+      revision++;
+      byId('manual').hidden = true;
+      byId('manual').value = '';
+      byId('copy-status').textContent = '';
+      byId('copy').textContent = 'Скопировать предложение';
       const values = {};
       for (const id of moneyFields) {
         const parsed = parseMoney(byId(id).value);
@@ -371,12 +476,23 @@
       updateFieldError('rate', rate, 'Введите ставку от 0 до 100% с точностью до одного знака.');
       if (rate.value !== null) byId('rate-slider').value = String(rate.value / 10);
 
-      const estimate = workingEstimate(values);
+      const portion = Number(byId('portion').value);
+      const estimate = workingEstimate(values, portion);
+      byId('example').hidden = personal;
+      byId('portion-label').textContent = portion + '%';
       const mode = modes[selectedValue('estimate-mode')];
       byId('capital').textContent = estimate.capital === null ? '—' : currency.format(estimate.capital);
       byId('effect-label').textContent = mode.label;
       byId('annual-effect').textContent = estimate.annual === null ? '—' : currency.format(estimate.annual) + ' в год';
       byId('revenue-share').textContent = estimate.share === null ? '—' : percent.format(estimate.share);
+      byId('strip').textContent = 'Связано ' + byId('capital').textContent + ' · ' + byId('annual-effect').textContent;
+      const releaseText = estimate.released === null ? '' : 'Высвободится ' + currency.format(estimate.released) +
+        (estimate.effect === null ? '.' : ', это ' + currency.format(estimate.effect) + ' в год по вашей ставке.');
+      const meaning = mode === modes.funding
+        ? 'Потенциальная экономия, если на эту сумму сократить заёмное финансирование на год.'
+        : 'Потенциальный доход, если использовать эту сумму весь год по указанной ставке.';
+      byId('released').textContent = releaseText || '—';
+      byId('interpretation').textContent = estimate.effect === null ? '' : meaning;
       byId('mode-note').textContent = mode.note;
       byId('capital-note').textContent = estimate.capital === null
         ? 'Для расчёта капитала заполните дебиторскую задолженность, запасы и учитываемую кредиторскую задолженность. Если показателя нет, укажите 0.'
@@ -398,26 +514,48 @@
 
       const selected = serviceButtons.filter((button) => button.getAttribute('aria-pressed') === 'true');
       const chosen = selected.map((button) => byId(button.getAttribute('aria-describedby')).textContent);
-      const includesDiagnostic = selected.some((button) => button.dataset.service === 'diagnosis');
-      const includesIndividual = selected.some((button) => button.dataset.service !== 'diagnosis');
+      const matches = recommendations[selectedValue('problem')] ?? [];
+      serviceButtons.forEach(b => b.closest('article').querySelector('.badge').hidden = !matches.includes(b.dataset.service));
 
       byId('summary-problem').textContent = problem?.title ?? 'Пока не выбрана.';
       const estimateParts = [];
       if (estimate.capital !== null) estimateParts.push(currency.format(estimate.capital) + ' связано в обороте.');
       if (estimate.annual !== null) estimateParts.push(mode.label + ' — ' + currency.format(estimate.annual) + ' в год.');
       if (estimate.share !== null) estimateParts.push(percent.format(estimate.share) + ' среднемесячной выручки.');
-      byId('summary-estimate').textContent = estimateParts.join(' ') || 'Появится после заполнения калькулятора.';
+      if (releaseText) estimateParts.push('Доля высвобождения — ' + portion + '%. ' + releaseText +
+        (estimate.effect === null ? '' : ' ' + meaning));
+      byId('summary-estimate').textContent = !personal ? 'Введите свои цифры в калькуляторе' : estimateParts.join(' ') || 'Появится после заполнения калькулятора.';
       byId('summary-recommendation').textContent = problem ? problem.works.join('; ') + '.' : 'Появятся после выбора задачи.';
       byId('summary-services').textContent = chosen.length ? chosen.join('; ') + '.' : 'Пока не выбраны.';
-      const priceParts = [];
-      if (includesDiagnostic) priceParts.push('Диагностика — от 30 000 ₽ разово, оплачивается отдельно.');
-      if (includesIndividual) priceParts.push('Стоимость определяется после диагностики и согласования объёма работ.');
-      byId('summary-cost').textContent = priceParts.join(' ') || 'Появится после выбора услуг.';
+      const priceParts = selected.map((b,i) => chosen[i] + ' — ' +
+        b.closest('article').querySelector('.price').textContent.replace(/^От /,'от ') +
+        (b.dataset.service === 'diagnosis' ? ', оплачивается отдельно.' : '.'));
+      byId('summary-cost').textContent = priceParts.join('\n') || 'Появится после выбора услуг.';
       byId('summary-next').textContent = readiness.status === 'prepare'
         ? 'Обсудите диагностику и ориентиры из блока готовности.'
         : chosen.length ? 'Обсудите выбранные направления и согласуйте объём работ.'
         : readiness.status === 'ready' ? 'Выберите направления, которые хотите обсудить.'
-        : 'Выберите задачу или обсудите диагностику.';
+        : !problem ? 'Выберите задачу или обсудите диагностику.'
+        : !personal || estimate.capital === null || estimate.annual === null || estimate.share === null && values.revenue === null
+          ? 'Заполните калькулятор своими данными.'
+          : 'Завершите проверку готовности бизнеса к изменениям.';
+      updateStrip();
+      if (save) {
+        const choices = Object.fromEntries(groups.map(name => [name,selectedValue(name)]));
+        const services = selected.map(b => b.dataset.service);
+        try { localStorage.setItem(key,JSON.stringify({values,choices,services,portion,edited:personal})); }
+        catch { storageWarning(); }
+      }
+    }
+
+    function edit() {
+      const changed = [...moneyFields,'rate'].some(id => {
+        const parse = id === 'rate' ? parseRate : parseMoney;
+        const value = parse(byId(id).value).value;
+        return value !== null && value !== parse(byId(id).defaultValue).value;
+      });
+      personal ||= changed;
+      updateProposal();
     }
 
     for (const id of moneyFields) {
@@ -430,34 +568,80 @@
       });
       input.addEventListener('input', (event) => {
         if (event.isComposing) return;
+        if (input.value.includes('₽') && !parseMoney(input.value).invalid) input.value = input.value.replace(/\s*₽\s*$/, '');
         formatMoneyField(input);
-        updateProposal();
+        edit();
       });
       input.addEventListener('compositionend', () => {
+        if (input.value.includes('₽') && !parseMoney(input.value).invalid) input.value = input.value.replace(/\s*₽\s*$/, '');
         formatMoneyField(input);
-        updateProposal();
+        edit();
       });
       byId(id + '-slider').addEventListener('input', (event) => {
         input.value = grouped.format(Number(event.target.value));
-        updateProposal();
+        edit();
       });
     }
 
-    byId('rate').addEventListener('input', updateProposal);
+    byId('rate').addEventListener('input', event => {
+      if (event.target.value.includes('%') && !parseRate(event.target.value).invalid) event.target.value = event.target.value.replace(/\s*%\s*$/, '');
+      edit();
+    });
+    byId('portion').addEventListener('input', () => updateProposal());
     byId('rate-slider').addEventListener('input', (event) => {
       byId('rate').value = event.target.value.replace('.', ',');
-      updateProposal();
+      edit();
     });
     document.querySelectorAll('input[type="radio"]').forEach((input) => input.addEventListener('change', updateProposal));
     serviceButtons.forEach((button) => button.addEventListener('click', () => {
       const selected = button.getAttribute('aria-pressed') === 'true';
-      button.setAttribute('aria-pressed', String(!selected));
-      button.textContent = selected ? 'Добавить в предложение' : 'Убрать из предложения';
+      setService(button,!selected);
       const title = byId(button.getAttribute('aria-describedby')).textContent;
       byId('service-status').textContent = (selected ? 'Убрано — ' : 'Добавлено — ') + title + '.';
       updateProposal();
     }));
-    updateProposal();
+    byId('reset').addEventListener('click', () => {
+      personal = false;
+      inputs.forEach(i => {
+        if (i.type === 'radio') i.checked = i.defaultChecked;
+        else i.value = i.defaultValue;
+      });
+      serviceButtons.forEach(b => setService(b,false));
+      byId('service-status').textContent = '';
+      try {
+        localStorage.removeItem(key);
+        byId('memory').textContent = '';
+      } catch { storageWarning(); }
+      updateProposal(false);
+    });
+
+    byId('copy').addEventListener('click', async () => {
+      const text = [...document.querySelectorAll('.overview dt')]
+        .map(dt => dt.textContent + ': ' + dt.nextElementSibling.textContent).join('\n\n');
+      const current = revision;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (current !== revision) return;
+        byId('copy').textContent = 'Скопировано';
+        byId('manual').hidden = true;
+        byId('copy-status').textContent = '';
+      } catch {
+        if (current !== revision) return;
+        byId('copy').textContent = 'Скопировать предложение';
+        byId('copy-status').textContent = 'Скопируйте выделенный текст вручную.';
+        const field = byId('manual');
+        field.hidden = false;
+        field.value = text;
+        field.focus();
+        field.select();
+      }
+    });
+    window.addEventListener('beforeprint', () => {
+      byId('date').textContent = new Date().toLocaleDateString('ru-RU');
+    });
+    byId('print').addEventListener('click', () => window.print());
+    restore();
+    updateProposal(false);
   </script>
   <script>
     document.getElementById('hero-cta').addEventListener('click', (event) => {
