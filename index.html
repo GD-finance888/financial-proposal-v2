@@ -4,22 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <link rel="canonical" href="https://cfo.dinafinbiz.ru/">
   <script>
     (() => {
       const { origin, pathname, search, hash } = window.location;
-      if (origin === 'https://gd-finance888.github.io' &&
-          (pathname === '/financial-proposal-v2/' ||
-           pathname === '/financial-proposal-v2/index.html')) {
+      const oldGitHub = origin === 'https://gd-finance888.github.io' &&
+        (pathname === '/financial-proposal-v2/' ||
+         pathname === '/financial-proposal-v2/index.html');
+      const oldSite = origin === 'https://urok-3-6-finansovoe-predlozhenie.d-gylykova.chatgpt.site' &&
+        (pathname === '/' || pathname === '/index.html');
+      if (oldGitHub || oldSite) {
         window.location.replace('https://cfo.dinafinbiz.ru/' + search + hash);
       }
     })();
   </script>
-  <link rel="canonical" href="https://cfo.dinafinbiz.ru/">
   <title>Управление финансами без иллюзий · Дина Гылыкова</title>
   <meta name="description" content="Оцените связанный капитал и подберите формат финансовой поддержки бизнеса с Диной Гылыковой.">
   <meta property="og:title" content="Управление финансами без иллюзий · Дина Гылыкова">
   <meta property="og:description" content="Оцените связанный капитал и подберите формат финансовой поддержки бизнеса с Диной Гылыковой.">
-  <meta property="og:image" content="https://gd-finance888.github.io/financial-proposal-v2/og-image.png">
+  <meta property="og:image" content="https://cfo.dinafinbiz.ru/og-image.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23234236'/%3E%3Cpath d='M7 23V15h4v8zm7 0V10h4v13zm7 0V6h4v17z' fill='%23e6cc93'/%3E%3C/svg%3E">
   <style>
     :root { font: 16px/1.55 system-ui, sans-serif; background: #f7f2e8; color: #25271e; --paper: #fffcf5; --line: #d9cebb; --muted: #625a4b; --green: #234236; --gold: #e6cc93; }
