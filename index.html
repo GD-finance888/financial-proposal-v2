@@ -4,6 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <script>
+    (() => {
+      const { origin, pathname, search, hash } = window.location;
+      if (origin === 'https://gd-finance888.github.io' &&
+          (pathname === '/financial-proposal-v2/' ||
+           pathname === '/financial-proposal-v2/index.html')) {
+        window.location.replace('https://cfo.dinafinbiz.ru/' + search + hash);
+      }
+    })();
+  </script>
+  <link rel="canonical" href="https://cfo.dinafinbiz.ru/">
   <title>Управление финансами без иллюзий · Дина Гылыкова</title>
   <meta name="description" content="Оцените связанный капитал и подберите формат финансовой поддержки бизнеса с Диной Гылыковой.">
   <meta property="og:title" content="Управление финансами без иллюзий · Дина Гылыкова">
